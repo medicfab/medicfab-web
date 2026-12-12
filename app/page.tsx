@@ -1,45 +1,31 @@
+import Header from "@/app/components/Header";
+
 export default function Home() {
   return (
     <main className="min-h-screen bg-white">
 
-      {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
-
-          <h1 className="text-3xl font-bold text-teal-700">
-            MEDIC FAB
-          </h1>
-
-          <nav className="space-x-8 font-medium">
-            <a href="#">Inicio</a>
-            <a href="#">Productos</a>
-            <a href="/nosotros">Nosotros</a>
-            <a href="#">Contacto</a>
-          </nav>
-
-        </div>
-      </header>
+      <Header />
 
       {/* Hero */}
-      <section className="max-w-7xl mx-auto px-10 py-20">
+      <section className="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-20">
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
 
           <div>
 
-            <h2 className="text-5xl font-bold text-gray-900 leading-tight">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
               Productos Médicos y Odontológicos
               <span className="text-teal-600">
                 {" "}de Calidad
               </span>
             </h2>
 
-            <p className="text-gray-600 mt-8 text-xl">
+            <p className="text-gray-600 mt-6 md:mt-8 text-lg md:text-xl">
               Distribuimos productos odontológicos y médicos originales,
               ofreciendo garantía, seguridad y envíos a todo el Perú.
             </p>
 
-            <div className="mt-10 flex gap-5">
+            <div className="mt-8 md:mt-10 flex flex-wrap gap-4 md:gap-5">
 
               <a
                 href="https://wa.me/51952260788"
@@ -63,7 +49,7 @@ export default function Home() {
 
             <img
               src="/logo.png.jpeg"
-              className="w-96"
+              className="w-64 md:w-96"
               alt="Medic Fab"
             />
 
@@ -76,13 +62,13 @@ export default function Home() {
 
 <section
   id="productos"
-  className="max-w-7xl mx-auto px-10 py-20"
+  className="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-20 scroll-mt-24"
 >
-  <h2 className="text-4xl font-bold text-center mb-12">
+  <h2 className="text-3xl md:text-4xl font-bold text-center mb-8 md:mb-12">
     Productos Destacados
   </h2>
 
-  <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
+  <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
 
     {/* Kerr */}
     <div className="bg-white rounded-2xl shadow-lg overflow-hidden border">
@@ -265,11 +251,10 @@ export default function Home() {
 
     </div>
 
-  </div>
-  
+
 {/* Tirzepatida ZPHCD */}
 
-<div className="bg-white rounded-2xl shadow-lg overflow-hidden border mt-10">
+<div className="bg-white rounded-2xl shadow-lg overflow-hidden border">
 
   <div className="w-full h-96 flex items-center justify-center bg-white overflow-hidden">
 
@@ -322,6 +307,8 @@ export default function Home() {
     </a>
 
   </div>
+
+</div>
 
 {/* Tone Girl */}
 
@@ -392,7 +379,7 @@ export default function Home() {
 
 <footer className="bg-slate-900 text-white mt-20">
 
-  <div className="max-w-7xl mx-auto px-8 py-14">
+  <div className="max-w-7xl mx-auto px-5 md:px-8 py-14">
 
     <div className="grid md:grid-cols-4 gap-10">
 

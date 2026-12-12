@@ -1,40 +1,23 @@
+import type { Metadata } from "next";
+import Header from "@/app/components/Header";
+
+export const metadata: Metadata = {
+  title: "Dolo Neurobión",
+  description:
+    "Dolo Neurobión: complejo vitamínico con efecto analgésico. Producto original de uso profesional con envíos a todo el Perú.",
+};
+
 export default function DoloNeurobionPage() {
   return (
     <main className="min-h-screen bg-gray-100">
 
-      {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
-
-          <a
-            href="/"
-            className="text-3xl font-bold text-teal-700"
-          >
-            MEDIC FAB
-          </a>
-
-          <nav className="space-x-8 font-medium">
-
-            <a href="/">Inicio</a>
-
-            <a href="/#productos">Productos</a>
-
-            <a href="/nosotros">Nosotros</a>
-
-            <a href="https://wa.me/51952260788">
-              Contacto
-            </a>
-
-          </nav>
-
-        </div>
-      </header>
+      <Header />
 
       {/* Breadcrumb */}
 
       <section className="bg-white border-b">
 
-        <div className="max-w-7xl mx-auto px-8 py-5 text-gray-500">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 py-4 md:py-5 text-gray-500">
 
           <a href="/">Inicio</a>
 
@@ -56,13 +39,13 @@ export default function DoloNeurobionPage() {
 
       {/* Producto */}
 
-      <section className="max-w-7xl mx-auto px-8 py-16">
+      <section className="max-w-7xl mx-auto px-5 md:px-8 py-16">
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
 
           {/* Imagen */}
 
-          <div className="bg-white rounded-3xl shadow-xl p-10">
+          <div className="bg-white rounded-3xl shadow-xl p-6 md:p-10">
 
             <img
               src="/doloneurobion.png"
@@ -88,7 +71,7 @@ export default function DoloNeurobionPage() {
 
             </div>
 
-            <h1 className="text-5xl font-bold mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Dolo Neurobión
             </h1>
 
@@ -102,7 +85,7 @@ export default function DoloNeurobionPage() {
                 Antes: S/110.00
               </p>
 
-              <p className="text-6xl font-bold text-red-600 mt-3">
+              <p className="text-5xl md:text-6xl font-bold text-red-600 mt-3">
                 S/95.00
               </p>
 
@@ -124,7 +107,7 @@ export default function DoloNeurobionPage() {
 
             <a
               href="https://wa.me/51952260788"
-              className="block text-center bg-green-600 hover:bg-green-700 text-white text-2xl font-bold py-5 rounded-2xl shadow-lg transition"
+              className="block text-center bg-green-600 hover:bg-green-700 text-white text-xl md:text-2xl font-bold py-5 rounded-2xl shadow-lg transition"
             >
               💬 COMPRAR POR WHATSAPP
             </a>
@@ -137,9 +120,9 @@ export default function DoloNeurobionPage() {
 
       {/* Descripción */}
 
-      <section className="max-w-7xl mx-auto px-8 pb-20">
+      <section className="max-w-7xl mx-auto px-5 md:px-8 pb-20">
 
-        <div className="bg-white rounded-3xl shadow-xl p-10 mb-10">
+        <div className="bg-white rounded-3xl shadow-xl p-6 md:p-10 mb-10">
 
           <h2 className="text-3xl font-bold text-teal-700 mb-6">
             Descripción

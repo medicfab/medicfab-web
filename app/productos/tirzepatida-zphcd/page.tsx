@@ -1,54 +1,17 @@
+import type { Metadata } from "next";
+import Header from "@/app/components/Header";
+
+export const metadata: Metadata = {
+  title: "Tirzepatida ZPHCD 15 mg",
+  description:
+    "Tirzepatida ZPHCD 15 mg. Consulta disponibilidad y condiciones. Uso bajo indicación y supervisión de un profesional de la salud.",
+};
+
 export default function TirzepatidaZPHCDPage() {
   return (
     <main className="min-h-screen bg-gray-100 text-gray-900">
 
-      {/* ================= HEADER ================= */}
-      <header className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-6 md:px-8 py-5">
-
-          <a
-            href="/"
-            className="text-2xl md:text-3xl font-bold text-teal-700"
-          >
-            MEDIC FAB
-          </a>
-
-          <nav className="hidden md:flex items-center space-x-8 font-medium text-gray-700">
-
-            <a
-              href="/"
-              className="hover:text-teal-700 transition"
-            >
-              Inicio
-            </a>
-
-            <a
-              href="/#productos"
-              className="hover:text-teal-700 transition"
-            >
-              Productos
-            </a>
-
-            <a
-              href="/nosotros"
-              className="hover:text-teal-700 transition"
-            >
-              Nosotros
-            </a>
-
-            <a
-              href="https://wa.me/51952260788"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-teal-700 px-5 py-2.5 text-white hover:bg-teal-800 transition"
-            >
-              Contacto
-            </a>
-
-          </nav>
-
-        </div>
-      </header>
+      <Header />
 
 
       {/* ================= BREADCRUMB ================= */}

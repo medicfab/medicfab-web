@@ -1,26 +1,17 @@
+import type { Metadata } from "next";
+import Header from "@/app/components/Header";
+
+export const metadata: Metadata = {
+  title: "Tone Girl",
+  description:
+    "Tone Girl®: solución de peptonas activadas para protocolos profesionales de estética corporal. Envíos a todo el Perú.",
+};
+
 export default function ToneGirlPage() {
   return (
     <main className="min-h-screen bg-gray-100">
 
-      {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
-
-          <a
-            href="/"
-            className="text-3xl font-bold text-teal-700"
-          >
-            MEDIC FAB
-          </a>
-
-          <nav className="space-x-8 font-medium">
-            <a href="/">Inicio</a>
-            <a href="/#productos">Productos</a>
-            <a href="/nosotros">Nosotros</a>
-          </nav>
-
-        </div>
-      </header>
+      <Header />
 
       {/* Producto */}
       <section className="max-w-6xl mx-auto px-6 py-16">

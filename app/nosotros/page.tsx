@@ -1,57 +1,24 @@
+import type { Metadata } from "next";
+import Header from "@/app/components/Header";
+
+export const metadata: Metadata = {
+  title: "Nosotros",
+  description:
+    "Conoce MEDIC FAB: nuestra historia, misión, visión y valores. Productos médicos y odontológicos originales con envíos a todo el Perú.",
+};
+
 export default function Nosotros() {
   return (
     <>
-      {/* Header */}
-      <header className="bg-white shadow-md">
-        <div className="max-w-7xl mx-auto flex justify-between items-center px-8 py-5">
-
-          <h1 className="text-3xl font-bold text-teal-700">
-            <a href="/">MEDIC FAB</a>
-          </h1>
-
-          <nav className="space-x-8 font-medium">
-
-            <a
-              href="/"
-              className="hover:text-teal-600 transition"
-            >
-              Inicio
-            </a>
-
-            <a
-              href="/#productos"
-              className="hover:text-teal-600 transition"
-            >
-              Productos
-            </a>
-
-            <a
-              href="/nosotros"
-              className="text-teal-700 font-bold"
-            >
-              Nosotros
-            </a>
-
-            <a
-              href="https://wa.me/51952260788"
-              target="_blank"
-              className="hover:text-teal-600 transition"
-            >
-              Contacto
-            </a>
-
-          </nav>
-
-        </div>
-      </header>
+      <Header />
 
       <main className="bg-gray-50 min-h-screen">
 
         {/* Encabezado */}
-        <section className="bg-gradient-to-r from-teal-700 to-teal-500 text-white py-20">
-          <div className="max-w-6xl mx-auto px-8 text-center">
+        <section className="bg-gradient-to-r from-teal-700 to-teal-500 text-white py-14 md:py-20">
+          <div className="max-w-6xl mx-auto px-5 md:px-8 text-center">
 
-            <h1 className="text-5xl font-bold mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold mb-4">
               Sobre MEDIC FAB
             </h1>
 
@@ -62,10 +29,10 @@ export default function Nosotros() {
           </div>
         </section>
 
-        <div className="max-w-6xl mx-auto px-8 py-20">
+        <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-20">
 
           {/* Historia */}
-          <div className="bg-white rounded-2xl shadow-lg p-10 mb-12">
+          <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10 mb-12">
 
             <h2 className="text-3xl font-bold text-teal-700 mb-6">
               🏥 Nuestra Historia
@@ -170,7 +137,7 @@ export default function Nosotros() {
           </div>
 
           {/* Beneficios */}
-          <div className="bg-white rounded-2xl shadow-lg p-10 mt-16">
+          <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10 mt-16">
 
             <h2 className="text-3xl font-bold text-teal-700 mb-8">
               ¿Por qué elegir MEDIC FAB?
@@ -208,7 +175,7 @@ export default function Nosotros() {
             <a
               href="https://wa.me/51952260788"
               target="_blank"
-              className="inline-block bg-green-600 hover:bg-green-700 transition text-white text-xl px-10 py-5 rounded-2xl shadow-lg"
+              className="inline-block bg-green-600 hover:bg-green-700 transition text-white text-lg md:text-xl px-8 md:px-10 py-4 md:py-5 rounded-2xl shadow-lg"
             >
               💬 Contactar por WhatsApp
             </a>
