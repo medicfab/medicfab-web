@@ -50,6 +50,16 @@ export default function ProductCard({ product }: { product: Product }) {
               {formatPrice(price)}
             </p>
           )}
+
+          {product.priceNote && (
+            <p className="text-sm text-gray-500 mt-1">{product.priceNote}</p>
+          )}
+
+          {product.promo && (
+            <p className="mt-4 rounded-xl bg-amber-50 border border-amber-300 px-4 py-3 font-semibold text-amber-900">
+              🎁 {product.promo}
+            </p>
+          )}
         </div>
 
         <div className="mt-auto pt-6 flex flex-wrap gap-3">

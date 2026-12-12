@@ -27,6 +27,10 @@ export type Product = {
   price: number | null;
   /** Precio anterior, si el producto está en oferta. */
   oldPrice?: number;
+  /** Texto bajo el precio, por ejemplo "por unidad". */
+  priceNote?: string;
+  /** Promoción destacada en la tarjeta, por ejemplo por volumen. */
+  promo?: string;
   hasDetailPage: boolean;
 };
 
@@ -133,6 +137,25 @@ export const PRODUCTS: Product[] = [
     price: 200,
     oldPrice: 225,
     hasDetailPage: true,
+  },
+  {
+    slug: "vitamina-c-pascorbin",
+    name: "Vitamina C",
+    summary:
+      "Pascorbin® (ácido ascórbico) 7,5 g / 50 ml, de laboratorios Pascoe. Producto original.",
+    seoDescription:
+      "Vitamina C Pascorbin® (ácido ascórbico) 7,5 g / 50 ml, de Pascoe. Producto original con envíos a todo el Perú. Promoción: 11 unidades por S/ 605.",
+    image: {
+      src: "/vitamina-c-pascorbin.jpg",
+      alt: "Vitamina C Pascorbin® de Pascoe, frasco y caja de 50 ml",
+      width: 1205,
+      height: 1305,
+      fit: "contain",
+    },
+    price: 60.5,
+    priceNote: "por unidad",
+    promo: "Promoción especial: lleva 11 unidades por S/ 605.00",
+    hasDetailPage: false,
   },
 ];
 
