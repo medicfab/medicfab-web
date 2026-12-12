@@ -1,86 +1,65 @@
 "use client";
 
 /**
- * Estado del carrito en el navegador del cliente.
- * Se guarda en localStorage para que no se pierda al cerrar la página, y se
- * sincroniza entre pestañas abiertas.
+ * Carrito, favoritos y datos de "Mi cuenta", guardados en el navegador del
+ * cliente. No hay servidor ni base de datos: todo queda en su dispositivo.
  */
-import { useSyncExternalStore } from "react";
-import { clampQuantity, type CartItem } from "@/lib/cart";
+import { clampQuantity, type CartItem, type Customer } from "@/lib/cart";
+import { createLocalStore } from "@/lib/local-store";
 import { findProduct } from "@/lib/products";
 
-const STORAGE_KEY = "medicfab-carrito";
-const EMPTY: CartItem[] = [];
+export { useHydrated } from "@/lib/local-store";
 
-let items: CartItem[] = EMPTY;
-let loaded = false;
-const listeners = new Set<() => void>();
+const EMPTY_CART: CartItem[] = [];
+const EMPTY_FAVORITES: string[] = [];
+const EMPTY_PROFILE: Customer = { name: "", city: "", note: "" };
 
-/** Lee y valida lo guardado: descarta productos que ya no existen. */
-function read(): CartItem[] {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY;
-    const parsed: unknown = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return EMPTY;
-    return parsed
-      .filter(
-        (i): i is CartItem =>
-          typeof i?.slug === "string" &&
-          typeof i?.quantity === "number" &&
-          findProduct(i.slug) !== undefined,
-      )
-      .map((i) => ({ slug: i.slug, quantity: clampQuantity(i.quantity) }));
-  } catch {
-    return EMPTY;
-  }
-}
+const cartStore = createLocalStore<CartItem[]>(
+  "medicfab-carrito",
+  EMPTY_CART,
+  (raw) =>
+    Array.isArray(raw)
+      ? raw
+          .filter(
+            (i): i is CartItem =>
+              typeof i?.slug === "string" &&
+              typeof i?.quantity === "number" &&
+              findProduct(i.slug) !== undefined,
+          )
+          .map((i) => ({ slug: i.slug, quantity: clampQuantity(i.quantity) }))
+      : EMPTY_CART,
+);
 
-function ensureLoaded() {
-  if (!loaded && typeof window !== "undefined") {
-    items = read();
-    loaded = true;
-  }
-}
+const favoritesStore = createLocalStore<string[]>(
+  "medicfab-favoritos",
+  EMPTY_FAVORITES,
+  (raw) =>
+    Array.isArray(raw)
+      ? raw.filter(
+          (s): s is string =>
+            typeof s === "string" && findProduct(s) !== undefined,
+        )
+      : EMPTY_FAVORITES,
+);
 
-function write(next: CartItem[]) {
-  items = next;
-  try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  } catch {
-    // Navegación privada o almacenamiento lleno: el carrito sigue funcionando
-    // mientras la página esté abierta.
-  }
-  listeners.forEach((l) => l());
-}
+const text = (v: unknown, max: number) =>
+  typeof v === "string" ? v.slice(0, max) : "";
 
-function onStorage(event: StorageEvent) {
-  if (event.key === STORAGE_KEY) {
-    items = read();
-    listeners.forEach((l) => l());
-  }
-}
-
-function subscribe(listener: () => void) {
-  ensureLoaded();
-  if (listeners.size === 0) window.addEventListener("storage", onStorage);
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-    if (listeners.size === 0) window.removeEventListener("storage", onStorage);
-  };
-}
-
-function getSnapshot() {
-  ensureLoaded();
-  return items;
-}
+const profileStore = createLocalStore<Customer>(
+  "medicfab-mis-datos",
+  EMPTY_PROFILE,
+  (raw) => {
+    if (typeof raw !== "object" || raw === null) return EMPTY_PROFILE;
+    const r = raw as Record<string, unknown>;
+    return { name: text(r.name, 80), city: text(r.city, 80), note: "" };
+  },
+);
 
 export const cart = {
   add(slug: string, quantity = 1) {
-    ensureLoaded();
+    const items = cartStore.get();
     const existing = items.find((i) => i.slug === slug);
-    write(
+    cartStore.set(
       existing
         ? items.map((i) =>
             i.slug === slug
@@ -91,32 +70,49 @@ export const cart = {
     );
   },
   setQuantity(slug: string, quantity: number) {
-    write(
-      items.map((i) =>
-        i.slug === slug ? { ...i, quantity: clampQuantity(quantity) } : i,
-      ),
+    cartStore.set(
+      cartStore
+        .get()
+        .map((i) =>
+          i.slug === slug ? { ...i, quantity: clampQuantity(quantity) } : i,
+        ),
     );
   },
   remove(slug: string) {
-    write(items.filter((i) => i.slug !== slug));
+    cartStore.set(cartStore.get().filter((i) => i.slug !== slug));
   },
   clear() {
-    write(EMPTY);
+    cartStore.set(EMPTY_CART);
+  },
+};
+
+export const favorites = {
+  toggle(slug: string) {
+    const list = favoritesStore.get();
+    favoritesStore.set(
+      list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug],
+    );
+  },
+};
+
+export const profile = {
+  save(data: Pick<Customer, "name" | "city">) {
+    profileStore.set({
+      name: data.name.slice(0, 80),
+      city: data.city.slice(0, 80),
+      note: "",
+    });
   },
 };
 
 /** Productos del carrito. En el servidor siempre está vacío. */
-export function useCartItems(): CartItem[] {
-  return useSyncExternalStore(subscribe, getSnapshot, () => EMPTY);
-}
+export const useCartItems = cartStore.use;
+/** Slugs de los productos favoritos. */
+export const useFavorites = favoritesStore.use;
+/** Nombre y ciudad guardados en "Mi cuenta". */
+export const useProfile = profileStore.use;
 
-const noop = () => () => {};
-
-/** `true` cuando el carrito guardado ya se leyó en el navegador. */
-export function useHydrated(): boolean {
-  return useSyncExternalStore(
-    noop,
-    () => true,
-    () => false,
-  );
+/** Número total de unidades en el carrito. */
+export function useCartCount(): number {
+  return useCartItems().reduce((sum, i) => sum + i.quantity, 0);
 }

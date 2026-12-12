@@ -3,8 +3,8 @@ import { PRODUCTS, productUrl } from "@/lib/products";
 import { SITE } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/nosotros"];
-  const products = PRODUCTS.filter((p) => p.hasDetailPage).map(productUrl);
+  const pages = ["/", "/productos", "/nosotros"];
+  const products = PRODUCTS.map(productUrl);
 
   return [...pages, ...products].map((path) => ({
     url: `${SITE.url}${path === "/" ? "" : path}`,

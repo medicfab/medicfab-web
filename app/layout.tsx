@@ -1,8 +1,17 @@
 import type { Metadata, Viewport } from "next";
+import { Montserrat } from "next/font/google";
+import BottomNav from "@/components/BottomNav";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 import { SITE } from "@/lib/site";
 import "./globals.css";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -19,7 +28,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f766e",
+  themeColor: "#0b1f3a",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({
@@ -28,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">
+    <html lang="es" className={`${montserrat.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] md:pb-0">
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:bg-white focus:px-4 focus:py-2 focus:rounded-lg focus:shadow"
@@ -41,6 +51,8 @@ export default function RootLayout({
           {children}
         </div>
         <Footer />
+        <WhatsAppFloat />
+        <BottomNav />
       </body>
     </html>
   );

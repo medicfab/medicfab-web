@@ -11,13 +11,13 @@ export default function Nosotros() {
   return (
     <main className="flex-1 bg-gray-50">
       {/* Encabezado */}
-      <section className="bg-gradient-to-r from-teal-700 to-teal-500 text-white py-14 md:py-20">
+      <section className="bg-[radial-gradient(120%_120%_at_80%_80%,#1e4b7a_0%,#0b1f3a_70%)] text-white py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-5 md:px-8 text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">
             Sobre MEDIC FAB
           </h1>
 
-          <p className="text-xl text-teal-100">
+          <p className="text-xl text-white/85">
             Calidad y confianza para profesionales de la salud.
           </p>
         </div>
@@ -26,7 +26,7 @@ export default function Nosotros() {
       <div className="max-w-6xl mx-auto px-5 md:px-8 py-12 md:py-20">
         {/* Historia */}
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10 mb-12">
-          <h2 className="text-3xl font-bold text-teal-700 mb-6">
+          <h2 className="text-3xl font-bold text-green-700 mb-6">
             🏥 Nuestra Historia
           </h2>
 
@@ -45,7 +45,7 @@ export default function Nosotros() {
         <div className="grid md:grid-cols-2 gap-10">
           {/* Misión */}
           <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h2 className="text-3xl font-bold text-teal-700 mb-6">
+            <h2 className="text-3xl font-bold text-green-700 mb-6">
               🎯 Nuestra Misión
             </h2>
 
@@ -58,7 +58,7 @@ export default function Nosotros() {
 
           {/* Visión */}
           <div className="bg-white rounded-2xl shadow-lg p-8">
-            <h2 className="text-3xl font-bold text-teal-700 mb-6">
+            <h2 className="text-3xl font-bold text-green-700 mb-6">
               🌟 Nuestra Visión
             </h2>
 
@@ -78,26 +78,28 @@ export default function Nosotros() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-              <h3 className="text-2xl font-bold text-teal-700 mb-4">Calidad</h3>
+              <h3 className="text-2xl font-bold text-green-700 mb-4">
+                Calidad
+              </h3>
               <p>Productos originales y cuidadosamente seleccionados.</p>
             </div>
 
             <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-              <h3 className="text-2xl font-bold text-teal-700 mb-4">
+              <h3 className="text-2xl font-bold text-green-700 mb-4">
                 Confianza
               </h3>
               <p>Relaciones transparentes y atención responsable.</p>
             </div>
 
             <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-              <h3 className="text-2xl font-bold text-teal-700 mb-4">
+              <h3 className="text-2xl font-bold text-green-700 mb-4">
                 Compromiso
               </h3>
               <p>Buscamos superar las expectativas de nuestros clientes.</p>
             </div>
 
             <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-              <h3 className="text-2xl font-bold text-teal-700 mb-4">
+              <h3 className="text-2xl font-bold text-green-700 mb-4">
                 Atención
               </h3>
               <p>Asesoría personalizada para cada profesional.</p>
@@ -107,7 +109,7 @@ export default function Nosotros() {
 
         {/* Beneficios */}
         <div className="bg-white rounded-2xl shadow-lg p-6 md:p-10 mt-16">
-          <h2 className="text-3xl font-bold text-teal-700 mb-8">
+          <h2 className="text-3xl font-bold text-green-700 mb-8">
             ¿Por qué elegir MEDIC FAB?
           </h2>
 

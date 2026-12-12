@@ -45,7 +45,7 @@ export default function AddToCartButton({
         type="button"
         onClick={handleClick}
         className={`w-full text-center text-white transition ${sizing} ${
-          added ? "bg-green-600" : "bg-teal-700 hover:bg-teal-800"
+          added ? "bg-green-600" : "bg-green-700 hover:bg-green-800"
         }`}
       >
         {added ? "✓ Agregado al carrito" : "🛒 Agregar al carrito"}
@@ -54,7 +54,7 @@ export default function AddToCartButton({
         {added && (
           <>
             <span className="sr-only">{productName} agregado al carrito. </span>
-            <Link href="/carrito" className="text-teal-700 underline">
+            <Link href="/carrito" className="text-green-700 underline">
               Ver carrito
             </Link>
           </>
