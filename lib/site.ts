@@ -4,6 +4,8 @@
  */
 export const SITE = {
   name: "MEDIC FAB",
+  /** Dirección oficial del sitio (sin barra final). */
+  url: "https://medicfab.com",
   tagline: "Calidad y confianza para profesionales de la salud.",
   description:
     "Distribuimos productos médicos y odontológicos originales, con garantía, seguridad y envíos a todo el Perú.",
