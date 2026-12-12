@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-
-const WHATSAPP_URL = "https://wa.me/51952260788";
+import { SITE, whatsappUrl } from "@/lib/site";
 
 const links = [
   { href: "/", label: "Inicio" },
@@ -27,11 +26,14 @@ export default function Header() {
           className="text-2xl md:text-3xl font-bold text-teal-700"
           onClick={() => setOpen(false)}
         >
-          MEDIC FAB
+          {SITE.name}
         </Link>
 
         {/* Menú de escritorio */}
-        <nav className="hidden md:flex items-center gap-8 font-medium text-gray-700">
+        <nav
+          aria-label="Menú principal"
+          className="hidden md:flex items-center gap-8 font-medium text-gray-700"
+        >
           {links.map((link) => (
             <Link
               key={link.href}
@@ -46,7 +48,7 @@ export default function Header() {
             </Link>
           ))}
           <a
-            href={WHATSAPP_URL}
+            href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full bg-teal-700 px-5 py-2.5 text-white hover:bg-teal-800 transition"
@@ -87,6 +89,7 @@ export default function Header() {
       {open && (
         <nav
           id="menu-movil"
+          aria-label="Menú principal"
           className="md:hidden border-t bg-white px-5 pb-5 font-medium text-gray-700"
         >
           {links.map((link) => (
@@ -102,7 +105,7 @@ export default function Header() {
             </Link>
           ))}
           <a
-            href={WHATSAPP_URL}
+            href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
