@@ -31,6 +31,11 @@ export type Product = {
   priceNote?: string;
   /** Promoción destacada en la tarjeta, por ejemplo por volumen. */
   promo?: string;
+  /**
+   * Precio por paquete que el carrito aplica solo.
+   * Ejemplo: { quantity: 11, price: 605 } = cada 11 unidades cuestan S/ 605.
+   */
+  bundle?: { quantity: number; price: number };
   hasDetailPage: boolean;
 };
 
@@ -155,9 +160,14 @@ export const PRODUCTS: Product[] = [
     price: 60.5,
     priceNote: "por unidad",
     promo: "Promoción especial: lleva 11 unidades por S/ 605.00",
+    bundle: { quantity: 11, price: 605 },
     hasDetailPage: false,
   },
 ];
+
+export function findProduct(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
 
 export function getProduct(slug: string): Product {
   const product = PRODUCTS.find((p) => p.slug === slug);

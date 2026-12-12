@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { productMessage } from "@/lib/site";
@@ -60,10 +61,14 @@ export default function ToneGirlPage() {
               </p>
             </div>
 
+            <div className="mt-7">
+              <AddToCartButton slug={product.slug} productName={product.name} />
+            </div>
+
             {/* WhatsApp */}
             <WhatsAppLink
               message={productMessage(product.name)}
-              className="inline-block mt-7 bg-teal-600 text-white px-7 py-4 rounded-xl hover:bg-teal-700 transition"
+              className="inline-block mt-2 bg-teal-600 text-white px-7 py-4 rounded-xl hover:bg-teal-700 transition"
             >
               Comprar por WhatsApp
             </WhatsAppLink>
