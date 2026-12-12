@@ -112,7 +112,9 @@ export default function ProductDetail({
       {/* Descripción */}
       <section className="max-w-7xl mx-auto px-5 md:px-8 pb-20">
         <div className="bg-white rounded-3xl shadow-xl p-6 md:p-10 mb-10">
-          <h2 className="text-3xl font-bold text-teal-700 mb-6">Descripción</h2>
+          <h2 className="text-3xl font-bold text-green-700 mb-6">
+            Descripción
+          </h2>
           {description.map((paragraph, i) => (
             <p
               key={i}
@@ -125,7 +127,7 @@ export default function ProductDetail({
 
         <div className="grid md:grid-cols-2 gap-8">
           <div className="bg-white rounded-3xl shadow-xl p-6 md:p-8">
-            <h2 className="text-2xl font-bold text-teal-700 mb-6">
+            <h2 className="text-2xl font-bold text-green-700 mb-6">
               Características
             </h2>
             <ul className="space-y-4 text-lg text-gray-700">
@@ -136,7 +138,7 @@ export default function ProductDetail({
           </div>
 
           <div className="bg-white rounded-3xl shadow-xl p-6 md:p-8">
-            <h2 className="text-2xl font-bold text-teal-700 mb-6">
+            <h2 className="text-2xl font-bold text-green-700 mb-6">
               Información
             </h2>
             <dl className="space-y-4 text-lg">

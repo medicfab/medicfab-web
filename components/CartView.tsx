@@ -11,17 +11,20 @@ import {
   type CartLine,
   type Customer,
 } from "@/lib/cart";
-import { cart, useCartItems, useHydrated } from "@/lib/cart-store";
+import { cart, useCartItems, useHydrated, useProfile } from "@/lib/cart-store";
 import { formatPrice, productUrl } from "@/lib/products";
 
 export default function CartView() {
   const hydrated = useHydrated();
   const summary = summarize(useCartItems());
-  const [customer, setCustomer] = useState<Customer>({
-    name: "",
-    city: "",
-    note: "",
-  });
+  const saved = useProfile();
+  // Lo escrito aquí tiene prioridad; si no, se usan los datos de "Mi cuenta".
+  const [edits, setEdits] = useState<Partial<Customer>>({});
+  const customer: Customer = {
+    name: edits.name ?? saved.name,
+    city: edits.city ?? saved.city,
+    note: edits.note ?? "",
+  };
 
   if (!hydrated) {
     return <p className="text-gray-500 py-10 text-center">Cargando carrito…</p>;
@@ -38,8 +41,8 @@ export default function CartView() {
           Agrega productos desde el catálogo y envíanos tu pedido por WhatsApp.
         </p>
         <Link
-          href="/#productos"
-          className="inline-block mt-8 bg-teal-700 hover:bg-teal-800 transition text-white px-8 py-4 rounded-xl"
+          href="/productos"
+          className="inline-block mt-8 bg-green-700 hover:bg-green-800 transition text-white px-8 py-4 rounded-xl"
         >
           Ver productos
         </Link>
@@ -50,7 +53,7 @@ export default function CartView() {
   const update =
     (field: keyof Customer) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      setCustomer({ ...customer, [field]: e.target.value });
+      setEdits({ ...edits, [field]: e.target.value });
 
   return (
     <div className="grid lg:grid-cols-3 gap-8 items-start">
@@ -69,7 +72,7 @@ export default function CartView() {
         aria-labelledby="resumen"
         className="bg-white rounded-3xl shadow-lg p-6 md:p-8 lg:sticky lg:top-28"
       >
-        <h2 id="resumen" className="text-2xl font-bold text-teal-700">
+        <h2 id="resumen" className="text-2xl font-bold text-green-700">
           Resumen del pedido
         </h2>
 
@@ -136,7 +139,7 @@ export default function CartView() {
         </p>
 
         <div className="mt-6 flex flex-wrap justify-between gap-3 text-sm">
-          <Link href="/#productos" className="text-teal-700 underline">
+          <Link href="/productos" className="text-green-700 underline">
             ← Seguir comprando
           </Link>
           <button
@@ -195,7 +198,7 @@ function CartRow({ line }: { line: CartLine }) {
         <div className="flex justify-between gap-3">
           <h3 className="font-bold text-lg leading-snug">
             {product.hasDetailPage ? (
-              <Link href={productUrl(product)} className="hover:text-teal-700">
+              <Link href={productUrl(product)} className="hover:text-green-700">
                 {product.name}
               </Link>
             ) : (
@@ -229,7 +232,7 @@ function CartRow({ line }: { line: CartLine }) {
               onClick={() => cart.setQuantity(product.slug, quantity - 1)}
               disabled={quantity <= 1}
               aria-label="Quitar una unidad"
-              className="w-11 h-11 text-xl text-teal-700 disabled:text-gray-300"
+              className="w-11 h-11 text-xl text-green-700 disabled:text-gray-300"
             >
               −
             </button>
@@ -250,7 +253,7 @@ function CartRow({ line }: { line: CartLine }) {
               onClick={() => cart.setQuantity(product.slug, quantity + 1)}
               disabled={quantity >= MAX_QUANTITY}
               aria-label="Agregar una unidad"
-              className="w-11 h-11 text-xl text-teal-700 disabled:text-gray-300"
+              className="w-11 h-11 text-xl text-green-700 disabled:text-gray-300"
             >
               +
             </button>

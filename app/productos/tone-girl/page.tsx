@@ -68,14 +68,14 @@ export default function ToneGirlPage() {
             {/* WhatsApp */}
             <WhatsAppLink
               message={productMessage(product.name)}
-              className="inline-block mt-2 bg-teal-600 text-white px-7 py-4 rounded-xl hover:bg-teal-700 transition"
+              className="inline-block mt-2 bg-green-600 text-white px-7 py-4 rounded-xl hover:bg-green-700 transition"
             >
               Comprar por WhatsApp
             </WhatsAppLink>
 
             {/* Características */}
             <div className="mt-10">
-              <h2 className="text-2xl font-bold text-teal-700 mb-5">
+              <h2 className="text-2xl font-bold text-green-700 mb-5">
                 Principales características
               </h2>
 
@@ -103,7 +103,7 @@ export default function ToneGirlPage() {
 
         {/* Información detallada */}
         <div className="bg-white rounded-3xl shadow-lg mt-10 p-6 md:p-8">
-          <h2 className="text-2xl font-bold text-teal-700 mb-6">
+          <h2 className="text-2xl font-bold text-green-700 mb-6">
             Información del producto
           </h2>
 

@@ -38,19 +38,19 @@ export default function TirzepatidaZPHCDPage() {
             </div>
 
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">
-              <div className="rounded-xl bg-teal-50 p-3">
+              <div className="rounded-xl bg-green-50 p-3">
                 <p className="text-xs text-gray-500">Presentación</p>
-                <p className="font-bold text-teal-700">15 mg</p>
+                <p className="font-bold text-green-700">15 mg</p>
               </div>
 
-              <div className="rounded-xl bg-teal-50 p-3">
+              <div className="rounded-xl bg-green-50 p-3">
                 <p className="text-xs text-gray-500">Estado</p>
                 <p className="font-bold text-green-600">En stock</p>
               </div>
 
-              <div className="rounded-xl bg-teal-50 p-3">
+              <div className="rounded-xl bg-green-50 p-3">
                 <p className="text-xs text-gray-500">Envíos</p>
-                <p className="font-bold text-teal-700">Perú</p>
+                <p className="font-bold text-green-700">Perú</p>
               </div>
             </div>
           </div>
@@ -67,7 +67,7 @@ export default function TirzepatidaZPHCDPage() {
               </span>
             </div>
 
-            <p className="text-sm font-semibold uppercase tracking-wider text-teal-600">
+            <p className="text-sm font-semibold uppercase tracking-wider text-green-600">
               MEDIC FAB
             </p>
 
@@ -149,7 +149,7 @@ export default function TirzepatidaZPHCDPage() {
       {/* ================= DESCRIPCIÓN ================= */}
       <section className="max-w-7xl mx-auto px-6 md:px-8 pb-16">
         <div className="bg-white rounded-3xl shadow-xl p-7 md:p-10">
-          <p className="text-sm font-bold uppercase tracking-wider text-teal-600">
+          <p className="text-sm font-bold uppercase tracking-wider text-green-600">
             Información del producto
           </p>
 
@@ -175,7 +175,7 @@ export default function TirzepatidaZPHCDPage() {
       <section className="max-w-7xl mx-auto px-6 md:px-8 pb-16">
         <div className="bg-white rounded-3xl shadow-xl p-7 md:p-10">
           <div className="text-center mb-10">
-            <p className="text-sm font-bold uppercase tracking-wider text-teal-600">
+            <p className="text-sm font-bold uppercase tracking-wider text-green-600">
               Tirzepatida
             </p>
 
@@ -186,7 +186,7 @@ export default function TirzepatidaZPHCDPage() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="rounded-2xl bg-gray-50 p-7">
-              <div className="text-3xl font-bold text-teal-600">01</div>
+              <div className="text-3xl font-bold text-green-600">01</div>
 
               <h3 className="text-xl font-bold mt-5">Regulación del apetito</h3>
 
@@ -197,7 +197,7 @@ export default function TirzepatidaZPHCDPage() {
             </div>
 
             <div className="rounded-2xl bg-gray-50 p-7">
-              <div className="text-3xl font-bold text-teal-600">02</div>
+              <div className="text-3xl font-bold text-green-600">02</div>
 
               <h3 className="text-xl font-bold mt-5">Mayor saciedad</h3>
 
@@ -207,7 +207,7 @@ export default function TirzepatidaZPHCDPage() {
             </div>
 
             <div className="rounded-2xl bg-gray-50 p-7">
-              <div className="text-3xl font-bold text-teal-600">03</div>
+              <div className="text-3xl font-bold text-green-600">03</div>
 
               <h3 className="text-xl font-bold mt-5">GIP + GLP-1</h3>
 
@@ -217,7 +217,7 @@ export default function TirzepatidaZPHCDPage() {
             </div>
 
             <div className="rounded-2xl bg-gray-50 p-7">
-              <div className="text-3xl font-bold text-teal-600">04</div>
+              <div className="text-3xl font-bold text-green-600">04</div>
 
               <h3 className="text-xl font-bold mt-5">Manejo del peso</h3>
 
@@ -235,7 +235,7 @@ export default function TirzepatidaZPHCDPage() {
         <div className="grid md:grid-cols-2 gap-8">
           {/* CARACTERÍSTICAS */}
           <div className="bg-white rounded-3xl shadow-xl p-8 md:p-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-teal-700 mb-7">
+            <h2 className="text-2xl md:text-3xl font-bold text-green-700 mb-7">
               Características
             </h2>
 
@@ -269,7 +269,7 @@ export default function TirzepatidaZPHCDPage() {
 
           {/* INFORMACIÓN */}
           <div className="bg-white rounded-3xl shadow-xl p-8 md:p-10">
-            <h2 className="text-2xl md:text-3xl font-bold text-teal-700 mb-7">
+            <h2 className="text-2xl md:text-3xl font-bold text-green-700 mb-7">
               Información
             </h2>
 
@@ -306,7 +306,7 @@ export default function TirzepatidaZPHCDPage() {
       {/* ================= EFECTOS ADVERSOS ================= */}
       <section className="max-w-7xl mx-auto px-6 md:px-8 pb-16">
         <div className="bg-white rounded-3xl shadow-xl p-8 md:p-10">
-          <p className="text-sm font-bold uppercase tracking-wider text-teal-600">
+          <p className="text-sm font-bold uppercase tracking-wider text-green-600">
             Seguridad
           </p>
 
@@ -329,7 +329,7 @@ export default function TirzepatidaZPHCDPage() {
                 key={effect}
                 className="rounded-2xl bg-gray-50 p-5 font-medium text-gray-700"
               >
-                <span className="text-teal-600 mr-2">•</span>
+                <span className="text-green-600 mr-2">•</span>
 
                 {effect}
               </div>
@@ -377,7 +377,7 @@ export default function TirzepatidaZPHCDPage() {
       {/* ================= FAQ ================= */}
       <section className="max-w-5xl mx-auto px-6 md:px-8 pb-20">
         <div className="text-center mb-10">
-          <p className="text-sm font-bold uppercase tracking-wider text-teal-600">
+          <p className="text-sm font-bold uppercase tracking-wider text-green-600">
             Preguntas frecuentes
           </p>
 
@@ -436,9 +436,9 @@ export default function TirzepatidaZPHCDPage() {
       </section>
 
       {/* ================= CTA FINAL ================= */}
-      <section className="bg-teal-700">
+      <section className="bg-navy-900">
         <div className="max-w-5xl mx-auto px-6 py-16 text-center text-white">
-          <p className="text-sm font-bold uppercase tracking-wider text-teal-200">
+          <p className="text-sm font-bold uppercase tracking-wider text-green-400">
             MEDIC FAB
           </p>
 
@@ -446,14 +446,14 @@ export default function TirzepatidaZPHCDPage() {
             ¿Quieres más información?
           </h2>
 
-          <p className="text-lg text-teal-100 mt-4 max-w-2xl mx-auto">
+          <p className="text-lg text-white/85 mt-4 max-w-2xl mx-auto">
             Comunícate con nuestro equipo para consultar disponibilidad,
             presentación y condiciones de compra.
           </p>
 
           <WhatsAppLink
             message={message}
-            className="inline-block mt-8 bg-white text-teal-700 font-bold text-lg px-8 py-4 rounded-2xl shadow-lg hover:bg-gray-100 transition"
+            className="inline-block mt-8 bg-green-600 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-lg hover:bg-green-500 transition"
           >
             💬 Hablar por WhatsApp
           </WhatsAppLink>

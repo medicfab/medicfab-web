@@ -14,7 +14,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-montserrat), Arial, Helvetica, sans-serif;
+  /* Azul marino de la marca */
+  --color-navy-700: #1e4b7a;
+  --color-navy-800: #12305a;
+  --color-navy-900: #0b1f3a;
 }
 
 html {
@@ -24,7 +28,7 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -36,6 +40,17 @@ body {
 /* Campos de formulario (carrito). */
 @layer components {
   .input {
-    @apply mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/30;
+    @apply mt-1 w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600/30;
+  }
+}
+
+/* Bordes sin color explícito: gris suave (Tailwind 4 usa el color del texto). */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
   }
 }

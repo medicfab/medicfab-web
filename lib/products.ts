@@ -1,10 +1,26 @@
 /**
  * Catálogo de productos de MEDIC FAB.
  *
- * Para añadir un producto nuevo al inicio basta con agregar un elemento a
- * PRODUCTS. Si además tiene página de detalle, crea la carpeta
- * app/productos/<slug>/page.tsx y marca `hasDetailPage: true`.
+ * Para añadir un producto basta con agregar un elemento a PRODUCTS: aparece
+ * en el inicio, en el catálogo (/productos), en su categoría y tiene una
+ * página propia automática. Si quieres una página de detalle más completa,
+ * crea app/productos/<slug>/page.tsx y marca `hasDetailPage: true`.
  */
+
+export type CategoryId =
+  | "odontologia"
+  | "insumos-medicos"
+  | "farmaceuticos"
+  | "vitaminas"
+  | "estetica";
+
+export const CATEGORIES: { id: CategoryId; name: string }[] = [
+  { id: "odontologia", name: "Odontología" },
+  { id: "insumos-medicos", name: "Insumos Médicos" },
+  { id: "farmaceuticos", name: "Farmacéuticos" },
+  { id: "vitaminas", name: "Vitaminas y Suplementos" },
+  { id: "estetica", name: "Estética" },
+];
 
 export type ProductImage = {
   src: string;
@@ -18,6 +34,10 @@ export type ProductImage = {
 export type Product = {
   slug: string;
   name: string;
+  /** Presentación corta bajo el nombre, por ejemplo "Caja x 3 jeringas". */
+  presentation: string;
+  /** Categorías en las que aparece (puede ser más de una). */
+  categories: CategoryId[];
   /** Texto corto para la tarjeta del inicio. */
   summary: string;
   /** Descripción para buscadores y redes sociales. */
@@ -36,6 +56,7 @@ export type Product = {
    * Ejemplo: { quantity: 11, price: 605 } = cada 11 unidades cuestan S/ 605.
    */
   bundle?: { quantity: number; price: number };
+  /** `true` si tiene una página de detalle propia en app/productos/<slug>. */
   hasDetailPage: boolean;
 };
 
@@ -43,6 +64,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "kerr-herculite-precis",
     name: "Kerr Herculite Precis",
+    presentation: "Resina compuesta",
+    categories: ["odontologia"],
     summary:
       "Resina compuesta de excelente estética, alta resistencia y fácil manipulación.",
     seoDescription:
@@ -60,6 +83,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "lidocaina-new-stetic",
     name: "Lidocaína New Stetic",
+    presentation: "Caja x 50 cartuchos",
+    categories: ["odontologia", "farmaceuticos"],
     summary: "Caja con 50 cartuchos. Anestésico local con epinefrina 1:80.000.",
     seoDescription:
       "Lidocaína New Stetic: caja con 50 cartuchos. Anestésico local con epinefrina 1:80.000.",
@@ -76,6 +101,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "neurobion-dc-10000",
     name: "Neurobión DC 10000",
+    presentation: "Caja x 3 jeringas",
+    categories: ["farmaceuticos", "vitaminas"],
     summary: "Producto original. Presentación sellada. Uso profesional.",
     seoDescription:
       "Neurobión DC 10000: complejo vitamínico B1 + B6 + B12. Producto original, presentación sellada y envíos a todo el Perú.",
@@ -93,6 +120,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "dolo-neurobion",
     name: "Dolo Neurobión",
+    presentation: "Caja x 3 jeringas",
+    categories: ["farmaceuticos", "vitaminas"],
     summary:
       "Complejo vitamínico con efecto analgésico. Producto original y de uso profesional.",
     seoDescription:
@@ -111,6 +140,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "tirzepatida-zphcd",
     name: "Tirzepatida ZPHCD 15 mg",
+    presentation: "Presentación de 15 mg",
+    categories: ["farmaceuticos"],
     summary: "Producto original. Presentación de 15 mg.",
     seoDescription:
       "Tirzepatida ZPHCD 15 mg. Consulta disponibilidad y condiciones. Uso bajo indicación y supervisión de un profesional de la salud.",
@@ -128,6 +159,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "tone-girl",
     name: "Tone Girl®",
+    presentation: "Caja x 10 viales de 10 mL",
+    categories: ["estetica"],
     summary:
       "Solución de peptonas activadas para protocolos profesionales de estética corporal.",
     seoDescription:
@@ -146,6 +179,8 @@ export const PRODUCTS: Product[] = [
   {
     slug: "vitamina-c-pascorbin",
     name: "Vitamina C",
+    presentation: "Pascorbin® 7,5 g / 50 ml",
+    categories: ["vitaminas", "farmaceuticos"],
     summary:
       "Pascorbin® (ácido ascórbico) 7,5 g / 50 ml, de laboratorios Pascoe. Producto original.",
     seoDescription:
@@ -175,6 +210,19 @@ export function getProduct(slug: string): Product {
     throw new Error(`Producto no encontrado en lib/products.ts: ${slug}`);
   }
   return product;
+}
+
+export function isOffer(product: Product): boolean {
+  return product.oldPrice !== undefined || product.bundle !== undefined;
+}
+
+/** Etiqueta corta de promoción por paquete, por ejemplo "Lleva 11 por S/ 605". */
+export function bundleLabel(product: Product): string | null {
+  if (!product.bundle) return null;
+  const price = Number.isInteger(product.bundle.price)
+    ? `S/ ${product.bundle.price}`
+    : formatPrice(product.bundle.price);
+  return `Lleva ${product.bundle.quantity} por ${price}`;
 }
 
 export function productUrl(product: Product): string {
