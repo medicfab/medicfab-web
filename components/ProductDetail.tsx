@@ -1,4 +1,5 @@
 import Image from "next/image";
+import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { productMessage } from "@/lib/site";
@@ -91,6 +92,12 @@ export default function ProductDetail({
                 <li key={item}>✅ {item}</li>
               ))}
             </ul>
+
+            <AddToCartButton
+              slug={product.slug}
+              productName={product.name}
+              size="large"
+            />
 
             <WhatsAppLink
               message={productMessage(product.name)}

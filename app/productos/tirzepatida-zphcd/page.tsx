@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { productMessage } from "@/lib/site";
@@ -120,10 +121,20 @@ export default function TirzepatidaZPHCDPage() {
               </div>
             </div>
 
+            <div className="mt-8">
+              <AddToCartButton
+                slug={product.slug}
+
+                productName={product.name}
+
+                size="large"
+              />
+            </div>
+
             {/* WHATSAPP */}
             <WhatsAppLink
               message={message}
-              className="mt-8 block text-center bg-green-600 hover:bg-green-700 text-white text-xl md:text-2xl font-bold py-5 rounded-2xl shadow-lg transition"
+              className="mt-2 block text-center bg-green-600 hover:bg-green-700 text-white text-xl md:text-2xl font-bold py-5 rounded-2xl shadow-lg transition"
             >
               💬 CONSULTAR POR WHATSAPP
             </WhatsAppLink>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AddToCartButton from "@/components/AddToCartButton";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { productMessage } from "@/lib/site";
 import { formatPrice, productUrl, type Product } from "@/lib/products";
@@ -62,10 +63,14 @@ export default function ProductCard({ product }: { product: Product }) {
           )}
         </div>
 
-        <div className="mt-auto pt-6 flex flex-wrap gap-3">
+        <div className="mt-auto pt-6">
+          <AddToCartButton slug={product.slug} productName={product.name} />
+        </div>
+
+        <div className="mt-2 flex flex-wrap gap-3">
           <WhatsAppLink
             message={productMessage(product.name)}
-            className="inline-block bg-teal-600 hover:bg-teal-700 transition text-white px-6 py-3 rounded-xl"
+            className="inline-block border border-green-600 text-green-700 px-5 py-3 rounded-xl hover:bg-green-600 hover:text-white transition"
           >
             {product.hasDetailPage ? "Comprar por WhatsApp" : "Consultar"}
           </WhatsAppLink>
@@ -73,7 +78,7 @@ export default function ProductCard({ product }: { product: Product }) {
           {product.hasDetailPage && (
             <Link
               href={productUrl(product)}
-              className="inline-block border border-teal-600 text-teal-600 px-6 py-3 rounded-xl hover:bg-teal-600 hover:text-white transition"
+              className="inline-block border border-teal-600 text-teal-600 px-5 py-3 rounded-xl hover:bg-teal-600 hover:text-white transition"
             >
               Ver detalles
             </Link>
