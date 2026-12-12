@@ -65,7 +65,7 @@ const SLIDES: Slide[] = [
     cta: { href: "/productos/vitamina-c-pascorbin", label: "Ver promoción" },
     cards: [
       {
-        src: "/vitamina-c-pascorbin.jpg",
+        src: "/vitamina-c-pascorbin-2.jpg",
         className: "right-[4%] bottom-[10%] w-[44%] md:w-[24%] rotate-2 z-10",
       },
     ],
