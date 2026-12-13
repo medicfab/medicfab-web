@@ -45,6 +45,8 @@ export type Product = {
   image: ProductImage;
   /** Precio actual en soles. `null` = "Consultar precio". */
   price: number | null;
+  /** Marca o laboratorio (datos estructurados para Google). */
+  brand?: string;
   /** Precio anterior, si el producto está en oferta. */
   oldPrice?: number;
   /** Texto bajo el precio, por ejemplo "por unidad". */
@@ -63,6 +65,7 @@ export type Product = {
 export const PRODUCTS: Product[] = [
   {
     slug: "kerr-herculite-precis",
+    brand: "Kerr",
     name: "Kerr Herculite Precis",
     presentation: "Resina compuesta",
     categories: ["odontologia"],
@@ -82,6 +85,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "lidocaina-new-stetic",
+    brand: "New Stetic",
     name: "Lidocaína New Stetic",
     presentation: "Caja x 50 cartuchos",
     categories: ["odontologia", "farmaceuticos"],
@@ -100,6 +104,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "neurobion-dc-10000",
+    brand: "Merck",
     name: "Neurobión DC 10000",
     presentation: "Caja x 3 jeringas",
     categories: ["farmaceuticos", "vitaminas"],
@@ -119,6 +124,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "dolo-neurobion",
+    brand: "Merck",
     name: "Dolo Neurobión",
     presentation: "Caja x 3 jeringas",
     categories: ["farmaceuticos", "vitaminas"],
@@ -178,6 +184,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "vitamina-c-pascorbin",
+    brand: "Pascoe",
     name: "Vitamina C",
     presentation: "Pascorbin® 7,5 g / 50 ml",
     categories: ["vitaminas", "farmaceuticos"],

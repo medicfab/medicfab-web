@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
+import { productMetadata } from "@/lib/seo";
 import ProductDetail from "@/components/ProductDetail";
 import { getProduct } from "@/lib/products";
 
 const product = getProduct("dolo-neurobion");
 
-export const metadata: Metadata = {
-  title: product.name,
-  description: product.seoDescription,
-};
+export const metadata: Metadata = productMetadata(product);
 
 export default function DoloNeurobionPage() {
   return (

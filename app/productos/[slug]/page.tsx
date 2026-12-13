@@ -7,6 +7,8 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
+import JsonLd from "@/components/JsonLd";
+import { productMetadata, productPageLd } from "@/lib/seo";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { GiftIcon } from "@/components/icons";
 import { categoryName } from "@/lib/catalog";
@@ -26,7 +28,7 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const product = findProduct((await params).slug);
   if (!product) return {};
-  return { title: product.name, description: product.seoDescription };
+  return productMetadata(product);
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -36,6 +38,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main className="flex-1 bg-gray-50">
+      <JsonLd data={productPageLd(product)} />
       <Breadcrumb current={product.name} />
 
       <section className="max-w-6xl mx-auto px-4 md:px-8 py-6 md:py-14">

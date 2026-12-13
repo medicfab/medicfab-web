@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import WhatsAppLink from "@/components/WhatsAppLink";
 
 export const metadata: Metadata = {
-  title: "Nosotros",
+  title: "Nosotros: distribuidora médica y odontológica en Lima",
+  alternates: { canonical: "/nosotros" },
   description:
     "Conoce MEDIC FAB: nuestra historia, misión, visión y valores. Productos médicos y odontológicos originales con envíos a todo el Perú.",
 };

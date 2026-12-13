@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { faqLd, productMetadata, productPageLd } from "@/lib/seo";
 import Image from "next/image";
 import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -10,14 +12,31 @@ const product = getProduct("tirzepatida-zphcd");
 const message = productMessage(product.name);
 const saved = savings(product);
 
-export const metadata: Metadata = {
-  title: product.name,
-  description: product.seoDescription,
-};
+const FAQ: [question: string, answer: string][] = [
+  [
+    "¿La tirzepatida sirve para bajar de peso?",
+    "La tirzepatida ha demostrado eficacia para la reducción del peso en determinados pacientes cuando se utiliza para indicaciones aprobadas y junto con cambios en el estilo de vida.",
+  ],
+  [
+    "¿Cómo se administra?",
+    "Se administra mediante inyección subcutánea. La dosis y frecuencia deben ser determinadas por un profesional de salud.",
+  ],
+  [
+    "¿Puedo comenzar directamente con 15 mg?",
+    "No debes determinar la dosis por cuenta propia. La dosis inicial y los incrementos deben establecerse de acuerdo con la indicación médica y la presentación específica del producto.",
+  ],
+  [
+    "¿Los resultados son iguales para todos?",
+    "No. La respuesta puede variar según cada persona, alimentación, actividad física, condiciones de salud y otros factores.",
+  ],
+];
+
+export const metadata: Metadata = productMetadata(product);
 
 export default function TirzepatidaZPHCDPage() {
   return (
     <main className="flex-1 bg-gray-100 text-gray-900">
+      <JsonLd data={[...productPageLd(product), faqLd(FAQ)]} />
       <Breadcrumb current="Tirzepatida ZPHCD" />
 
       {/* ================= PRODUCTO ================= */}
@@ -387,51 +406,17 @@ export default function TirzepatidaZPHCDPage() {
         </div>
 
         <div className="space-y-4">
-          <details className="bg-white rounded-2xl shadow-md p-6">
-            <summary className="cursor-pointer font-bold text-lg">
-              ¿La tirzepatida sirve para bajar de peso?
-            </summary>
-
-            <p className="mt-4 text-gray-600 leading-7">
-              La tirzepatida ha demostrado eficacia para la reducción del peso
-              en determinados pacientes cuando se utiliza para indicaciones
-              aprobadas y junto con cambios en el estilo de vida.
-            </p>
-          </details>
-
-          <details className="bg-white rounded-2xl shadow-md p-6">
-            <summary className="cursor-pointer font-bold text-lg">
-              ¿Cómo se administra?
-            </summary>
-
-            <p className="mt-4 text-gray-600 leading-7">
-              Se administra mediante inyección subcutánea. La dosis y frecuencia
-              deben ser determinadas por un profesional de salud.
-            </p>
-          </details>
-
-          <details className="bg-white rounded-2xl shadow-md p-6">
-            <summary className="cursor-pointer font-bold text-lg">
-              ¿Puedo comenzar directamente con 15 mg?
-            </summary>
-
-            <p className="mt-4 text-gray-600 leading-7">
-              No debes determinar la dosis por cuenta propia. La dosis inicial y
-              los incrementos deben establecerse de acuerdo con la indicación
-              médica y la presentación específica del producto.
-            </p>
-          </details>
-
-          <details className="bg-white rounded-2xl shadow-md p-6">
-            <summary className="cursor-pointer font-bold text-lg">
-              ¿Los resultados son iguales para todos?
-            </summary>
-
-            <p className="mt-4 text-gray-600 leading-7">
-              No. La respuesta puede variar según cada persona, alimentación,
-              actividad física, condiciones de salud y otros factores.
-            </p>
-          </details>
+          {FAQ.map(([question, answer]) => (
+            <details
+              key={question}
+              className="bg-white rounded-2xl shadow-md p-6"
+            >
+              <summary className="cursor-pointer font-bold text-lg">
+                {question}
+              </summary>
+              <p className="mt-4 text-gray-600 leading-7">{answer}</p>
+            </details>
+          ))}
         </div>
       </section>
 
