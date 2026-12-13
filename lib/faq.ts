@@ -27,6 +27,6 @@ export const FAQ: readonly (readonly [question: string, answer: string])[] = [
   ],
   [
     "¿Qué tipo de productos vende MEDIC FAB?",
-    "Resinas y anestésicos odontológicos, complejos vitamínicos inyectables, vitamina C inyectable, productos farmacéuticos y productos de estética. Los medicamentos son de uso profesional y deben utilizarse bajo indicación de un profesional de la salud.",
+    "Resinas y anestésicos odontológicos, complejos vitamínicos inyectables, vitamina C inyectable, suplementos naturales, productos farmacéuticos y productos de estética. Los medicamentos son de uso profesional y deben utilizarse bajo indicación de un profesional de la salud.",
   ],
 ];

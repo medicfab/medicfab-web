@@ -10,7 +10,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 import JsonLd from "@/components/JsonLd";
 import { productMetadata, productPageLd } from "@/lib/seo";
 import WhatsAppLink from "@/components/WhatsAppLink";
-import { GiftIcon } from "@/components/icons";
+import { CheckCircleIcon, GiftIcon } from "@/components/icons";
 import { categoryName } from "@/lib/catalog";
 import { PRODUCTS, findProduct, formatPrice, savings } from "@/lib/products";
 import { productMessage } from "@/lib/site";
@@ -102,9 +102,36 @@ export default async function ProductPage({ params }: Props) {
               </p>
             )}
 
-            <p className="mt-6 text-lg text-gray-700 leading-8">
-              {product.summary}
-            </p>
+            {product.description ? (
+              <div className="mt-6 space-y-4 text-lg text-gray-700 leading-8">
+                {product.description.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-6 text-lg text-gray-700 leading-8">
+                {product.summary}
+              </p>
+            )}
+
+            {product.features && (
+              <div className="mt-6">
+                <h2 className="text-lg font-bold text-navy-900">
+                  Características
+                </h2>
+                <ul className="mt-3 space-y-2">
+                  {product.features.map((feature) => (
+                    <li key={feature} className="flex gap-2 text-gray-700">
+                      <CheckCircleIcon
+                        size={20}
+                        className="mt-0.5 shrink-0 text-green-600"
+                      />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="mt-8 space-y-1">
               <AddToCartButton
