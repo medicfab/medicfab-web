@@ -1,6 +1,8 @@
 import Image from "next/image";
 import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
+import JsonLd from "@/components/JsonLd";
+import { productPageLd } from "@/lib/seo";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { productMessage } from "@/lib/site";
 import { formatPrice, savings, type Product } from "@/lib/products";
@@ -32,6 +34,7 @@ export default function ProductDetail({
 
   return (
     <main className="flex-1 bg-gray-100">
+      <JsonLd data={productPageLd(product)} />
       <Breadcrumb current={product.name} />
 
       {/* Producto */}

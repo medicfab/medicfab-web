@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { productMetadata, productPageLd } from "@/lib/seo";
 import Image from "next/image";
 import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
@@ -8,14 +10,12 @@ import { formatPrice, getProduct } from "@/lib/products";
 
 const product = getProduct("tone-girl");
 
-export const metadata: Metadata = {
-  title: "Tone Girl",
-  description: product.seoDescription,
-};
+export const metadata: Metadata = productMetadata(product);
 
 export default function ToneGirlPage() {
   return (
     <main className="flex-1 bg-gray-100">
+      <JsonLd data={[...productPageLd(product)]} />
       <Breadcrumb current={product.name} />
 
       {/* Producto */}
