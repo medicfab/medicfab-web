@@ -45,6 +45,10 @@ export type Product = {
   image: ProductImage;
   /** Precio actual en soles. `null` = "Consultar precio". */
   price: number | null;
+  /** Párrafos de descripción para la página del producto (opcional). */
+  description?: string[];
+  /** Características en lista para la página del producto (opcional). */
+  features?: string[];
   /** Marca o laboratorio (datos estructurados para Google). */
   brand?: string;
   /** Precio anterior, si el producto está en oferta. */
@@ -203,6 +207,36 @@ export const PRODUCTS: Product[] = [
     priceNote: "por unidad",
     promo: "Promoción especial: lleva 11 unidades por S/ 605.00",
     bundle: { quantity: 11, price: 605 },
+    hasDetailPage: false,
+  },
+  {
+    slug: "birm-40mg-90-capsulas",
+    brand: "BIRM",
+    name: "BIRM 40 mg",
+    presentation: "Frasco x 90 cápsulas",
+    categories: ["vitaminas"],
+    summary:
+      "Extracto natural de Solanum dulcamara L. de 40 mg por cápsula, como complemento para el apoyo del sistema inmunológico.",
+    description: [
+      "BIRM® es un producto de origen natural elaborado con extracto de Solanum dulcamara L., utilizado como complemento para el cuidado de la salud.",
+      "Está orientado al apoyo del sistema inmunológico y contribuye al cuidado integral del organismo. Producto natural de uso medicinal, hecho en Ecuador.",
+    ],
+    features: [
+      "Extracto de Solanum dulcamara L.",
+      "Concentración: 40 mg por cápsula",
+      "Presentación: frasco x 90 cápsulas",
+      "Cápsulas de fácil administración",
+    ],
+    seoDescription:
+      "BIRM 40 mg, frasco x 90 cápsulas: extracto natural de Solanum dulcamara L. para el apoyo del sistema inmunológico. S/ 155.00 con envíos a todo el Perú.",
+    image: {
+      src: "/birm-40mg-90-capsulas.jpg",
+      alt: "BIRM inmunomodulador, frasco y caja de 90 cápsulas",
+      width: 1060,
+      height: 1060,
+      fit: "contain",
+    },
+    price: 155,
     hasDetailPage: false,
   },
 ];

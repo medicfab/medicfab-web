@@ -25,6 +25,12 @@ test("filtra por categoría", () => {
     "kerr-herculite-precis",
     "lidocaina-new-stetic",
   ]);
+  assert.deepEqual(slugs(filterProducts({ category: "vitaminas" })), [
+    "birm-40mg-90-capsulas",
+    "dolo-neurobion",
+    "neurobion-dc-10000",
+    "vitamina-c-pascorbin",
+  ]);
   assert.deepEqual(slugs(filterProducts({ category: "estetica" })), [
     "tone-girl",
   ]);
@@ -45,6 +51,9 @@ test("búsqueda sin tildes ni mayúsculas", () => {
   assert.deepEqual(slugs(filterProducts({ query: "NEUROBION" })), [
     "dolo-neurobion",
     "neurobion-dc-10000",
+  ]);
+  assert.deepEqual(slugs(filterProducts({ query: "birm" })), [
+    "birm-40mg-90-capsulas",
   ]);
   assert.deepEqual(slugs(filterProducts({ query: "pascorbin" })), [
     "vitamina-c-pascorbin",
