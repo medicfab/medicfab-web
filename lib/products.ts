@@ -116,11 +116,11 @@ export const PRODUCTS: Product[] = [
     seoDescription:
       "Neurobión DC 10000: complejo vitamínico B1 + B6 + B12. Producto original, presentación sellada y envíos a todo el Perú.",
     image: {
-      src: "/neurobion10000.png",
-      alt: "Neurobión DC 10000",
-      width: 1448,
-      height: 1086,
-      fit: "cover",
+      src: "/neurobion-dc-10000-blanco.jpg",
+      alt: "Neurobión DC 10000, caja con 3 jeringas prellenadas",
+      width: 1536,
+      height: 942,
+      fit: "contain",
     },
     price: 85,
     oldPrice: 100,
