@@ -206,6 +206,8 @@ export function priceText(p: Product): string {
   if (p.priceNote) text += ` ${p.priceNote}`;
   if (p.oldPrice) text += ` (antes ${formatPrice(p.oldPrice)})`;
   if (p.bundle)
-    text += `; promoción: ${p.bundle.quantity} unidades por ${formatPrice(p.bundle.price)}`;
+    text += p.bundle.label
+      ? `; ${p.bundle.label.toLowerCase()}: ${formatPrice(p.bundle.price)}`
+      : `; promoción: ${p.bundle.quantity} unidades por ${formatPrice(p.bundle.price)}`;
   return text;
 }

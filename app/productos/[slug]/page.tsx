@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import AddToCartButton from "@/components/AddToCartButton";
 import Breadcrumb from "@/components/Breadcrumb";
 import JsonLd from "@/components/JsonLd";
+import PurchaseOptions from "@/components/PurchaseOptions";
 import { productMetadata, productPageLd } from "@/lib/seo";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { CheckCircleIcon, GiftIcon } from "@/components/icons";
@@ -35,6 +36,8 @@ export default async function ProductPage({ params }: Props) {
   const product = findProduct((await params).slug);
   if (!product) notFound();
   const saved = savings(product);
+  const hasOptions =
+    product.bundle?.label !== undefined && product.price !== null;
 
   return (
     <main className="flex-1 bg-gray-50">
@@ -72,34 +75,42 @@ export default async function ProductPage({ params }: Props) {
             </h1>
             <p className="mt-2 text-lg text-gray-600">{product.presentation}</p>
 
-            <div className="mt-6 flex flex-wrap items-baseline gap-x-3">
-              {product.price === null ? (
-                <span className="text-3xl font-extrabold text-green-700">
-                  Consultar precio
-                </span>
-              ) : (
-                <span className="text-4xl md:text-5xl font-extrabold text-green-700">
-                  {formatPrice(product.price)}
-                </span>
-              )}
-              {product.oldPrice !== undefined && (
-                <span className="text-xl text-gray-400 line-through">
-                  {formatPrice(product.oldPrice)}
-                </span>
-              )}
-            </div>
-            {product.priceNote && (
-              <p className="text-gray-500">{product.priceNote}</p>
-            )}
-            {saved !== null && (
-              <p className="mt-1 font-bold text-green-700">
-                Ahorras {formatPrice(saved)}
-              </p>
-            )}
-            {product.promo && (
-              <p className="mt-4 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 font-bold text-red-700">
-                <GiftIcon size={20} className="shrink-0" /> {product.promo}
-              </p>
+            {hasOptions ? (
+              <div className="mt-6">
+                <PurchaseOptions product={product} />
+              </div>
+            ) : (
+              <>
+                <div className="mt-6 flex flex-wrap items-baseline gap-x-3">
+                  {product.price === null ? (
+                    <span className="text-3xl font-extrabold text-green-700">
+                      Consultar precio
+                    </span>
+                  ) : (
+                    <span className="text-4xl md:text-5xl font-extrabold text-green-700">
+                      {formatPrice(product.price)}
+                    </span>
+                  )}
+                  {product.oldPrice !== undefined && (
+                    <span className="text-xl text-gray-400 line-through">
+                      {formatPrice(product.oldPrice)}
+                    </span>
+                  )}
+                </div>
+                {product.priceNote && (
+                  <p className="text-gray-500">{product.priceNote}</p>
+                )}
+                {saved !== null && (
+                  <p className="mt-1 font-bold text-green-700">
+                    Ahorras {formatPrice(saved)}
+                  </p>
+                )}
+                {product.promo && (
+                  <p className="mt-4 flex items-center gap-2 rounded-xl bg-red-50 px-4 py-3 font-bold text-red-700">
+                    <GiftIcon size={20} className="shrink-0" /> {product.promo}
+                  </p>
+                )}
+              </>
             )}
 
             {product.description ? (
@@ -134,11 +145,13 @@ export default async function ProductPage({ params }: Props) {
             )}
 
             <div className="mt-8 space-y-1">
-              <AddToCartButton
-                slug={product.slug}
-                productName={product.name}
-                size="large"
-              />
+              {!hasOptions && (
+                <AddToCartButton
+                  slug={product.slug}
+                  productName={product.name}
+                  size="large"
+                />
+              )}
               <WhatsAppLink
                 message={productMessage(product.name)}
                 className="block text-center rounded-2xl border-2 border-green-600 py-4 text-lg font-bold text-green-700 hover:bg-green-50"

@@ -77,3 +77,22 @@ test("mensaje de pedido para WhatsApp", () => {
     ].join("\n"),
   );
 });
+
+test("caja x 4 viales: precio de caja y mensaje", () => {
+  const p = getProduct("tirze-15mg-tg15");
+  assert.equal(lineFor(p, 1).total, 200);
+  assert.equal(lineFor(p, 3).total, 600);
+  assert.equal(lineFor(p, 4).total, 650);
+  assert.equal(lineFor(p, 4).bundleSavings, 150);
+  assert.equal(lineFor(p, 5).total, 850);
+  assert.equal(lineFor(p, 8).total, 1300);
+  const msg = orderMessage(summarize([{ slug: p.slug, quantity: 4 }]), {
+    name: "",
+    city: "",
+    note: "",
+  });
+  assert.ok(
+    msg.includes("4 × Tirze 15 mg — S/ 650.00 (caja x 4 viales a S/ 650.00)"),
+    msg,
+  );
+});

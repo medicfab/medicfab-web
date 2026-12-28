@@ -151,6 +151,11 @@ export const DripIcon = (p: IconProps) => (
     <circle cx="16.5" cy="8.5" r="1.5" />
   </Icon>
 );
+export const SyringeIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6" />
+  </Icon>
+);
 export const FaceIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d="M12 3c-4 0-6.5 3-6.5 7.5 0 4.4 2.9 8 6.5 8s6.5-3.6 6.5-8C18.5 6 16 3 12 3z" />

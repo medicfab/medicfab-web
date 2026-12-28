@@ -31,6 +31,9 @@ test("filtra por categoría", () => {
     "neurobion-dc-10000",
     "vitamina-c-pascorbin",
   ]);
+  assert.deepEqual(slugs(filterProducts({ category: "peptidos" })), [
+    "tirze-15mg-tg15",
+  ]);
   assert.deepEqual(slugs(filterProducts({ category: "estetica" })), [
     "tone-girl",
   ]);
@@ -41,6 +44,7 @@ test("ofertas = productos con precio anterior o promoción por paquete", () => {
   assert.deepEqual(slugs(filterProducts({ offersOnly: true })), [
     "dolo-neurobion",
     "neurobion-dc-10000",
+    "tirze-15mg-tg15",
     "tirzepatida-zphcd",
     "tone-girl",
     "vitamina-c-pascorbin",

@@ -92,7 +92,9 @@ export function orderMessage(summary: CartSummary, customer: Customer): string {
     if (line.total === null) return `• ${name} — precio a consultar`;
     const promo =
       line.bundleSavings > 0 && line.product.bundle
-        ? ` (promoción ${line.product.bundle.quantity} por ${formatPrice(line.product.bundle.price)})`
+        ? line.product.bundle.label
+          ? ` (${line.product.bundle.label.toLowerCase()} a ${formatPrice(line.product.bundle.price)})`
+          : ` (promoción ${line.product.bundle.quantity} por ${formatPrice(line.product.bundle.price)})`
         : "";
     return `• ${name} — ${formatPrice(line.total)}${promo}`;
   });

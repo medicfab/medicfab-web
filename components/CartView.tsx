@@ -271,8 +271,11 @@ function CartRow({ line }: { line: CartLine }) {
         )}
         {missingForBundle > 0 && bundle && (
           <p className="mt-3 text-sm text-amber-800">
-            🎁 Agrega {missingForBundle} más y llévate {bundle.quantity} por{" "}
-            {formatPrice(bundle.price)}.
+            🎁 Agrega {missingForBundle} más y llévate{" "}
+            {bundle.label
+              ? `la ${bundle.label.toLowerCase()}`
+              : bundle.quantity}{" "}
+            por {formatPrice(bundle.price)}.
           </p>
         )}
       </div>

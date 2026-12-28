@@ -8,6 +8,7 @@ import {
   MedkitIcon,
   PillIcon,
   ShieldCheckIcon,
+  SyringeIcon,
   ToothIcon,
   TruckIcon,
 } from "@/components/icons";
@@ -53,6 +54,7 @@ const CATEGORY_STYLE: Record<
   farmaceuticos: { icon: PillIcon, bg: "bg-indigo-100", fg: "text-indigo-700" },
   vitaminas: { icon: DripIcon, bg: "bg-orange-100", fg: "text-orange-700" },
   estetica: { icon: FaceIcon, bg: "bg-fuchsia-100", fg: "text-fuchsia-700" },
+  peptidos: { icon: SyringeIcon, bg: "bg-teal-100", fg: "text-teal-700" },
 };
 
 export function Categories() {
