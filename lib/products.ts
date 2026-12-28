@@ -250,7 +250,7 @@ export const PRODUCTS: Product[] = [
     slug: "tirze-15mg-tg15",
     brand: "INDUFAR",
     name: "Tirze 15 mg",
-    presentation: "T.G. 15 · 15 mg / 0,5 mL · vial monodosis",
+    presentation: "T.G. 15 · 15 mg / 0,5 mL · vial",
     categories: ["peptidos"],
     summary:
       "T.G. 15, solución inyectable de 15 mg / 0,5 mL que actúa sobre los receptores GIP y GLP-1. Laboratorio INDUFAR.",
