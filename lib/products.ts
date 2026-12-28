@@ -12,7 +12,8 @@ export type CategoryId =
   | "insumos-medicos"
   | "farmaceuticos"
   | "vitaminas"
-  | "estetica";
+  | "estetica"
+  | "peptidos";
 
 export const CATEGORIES: { id: CategoryId; name: string }[] = [
   { id: "odontologia", name: "Odontología" },
@@ -20,6 +21,7 @@ export const CATEGORIES: { id: CategoryId; name: string }[] = [
   { id: "farmaceuticos", name: "Farmacéuticos" },
   { id: "vitaminas", name: "Vitaminas y Suplementos" },
   { id: "estetica", name: "Estética" },
+  { id: "peptidos", name: "Péptidos" },
 ];
 
 export type ProductImage = {
@@ -61,7 +63,12 @@ export type Product = {
    * Precio por paquete que el carrito aplica solo.
    * Ejemplo: { quantity: 11, price: 605 } = cada 11 unidades cuestan S/ 605.
    */
-  bundle?: { quantity: number; price: number };
+  bundle?: {
+    quantity: number;
+    price: number;
+    /** Nombre del paquete, por ejemplo "Caja x 4 viales". */
+    label?: string;
+  };
   /** `true` si tiene una página de detalle propia en app/productos/<slug>. */
   hasDetailPage: boolean;
 };
@@ -239,6 +246,40 @@ export const PRODUCTS: Product[] = [
     price: 155,
     hasDetailPage: false,
   },
+  {
+    slug: "tirze-15mg-tg15",
+    brand: "INDUFAR",
+    name: "Tirze 15 mg",
+    presentation: "T.G. 15 · 15 mg / 0,5 mL · vial monodosis",
+    categories: ["peptidos"],
+    summary:
+      "T.G. 15, solución inyectable de 15 mg / 0,5 mL que actúa sobre los receptores GIP y GLP-1. Laboratorio INDUFAR.",
+    description: [
+      "T.G. 15 es una solución inyectable que actúa sobre los receptores GIP y GLP-1, involucrados en la regulación de la glucosa y el apetito.",
+      "Indicaciones: medicamento utilizado bajo supervisión médica para el tratamiento de la diabetes mellitus tipo 2 y otras indicaciones autorizadas según la ficha técnica.",
+      "Importante: medicamento de prescripción médica. Su utilización requiere evaluación y seguimiento por un profesional de la salud.",
+    ],
+    features: [
+      "Concentración: 15 mg / 0,5 mL",
+      "Presentación: caja con 4 viales monodosis",
+      "Laboratorio: INDUFAR",
+      "Vía de administración: subcutánea",
+      "Conservación: refrigerar entre 2 °C y 8 °C. No congelar",
+    ],
+    seoDescription:
+      "Tirze 15 mg (T.G. 15, INDUFAR), solución inyectable 15 mg / 0,5 mL. Vial a S/ 200.00 o caja x 4 viales a S/ 650.00. Uso bajo prescripción médica. Envíos a todo el Perú.",
+    image: {
+      src: "/tirze-15mg-tg15.jpg",
+      alt: "T.G. 15 de INDUFAR, caja y 4 viales de 15 mg / 0,5 mL",
+      width: 1254,
+      height: 1254,
+      fit: "contain",
+    },
+    price: 200,
+    priceNote: "por vial",
+    bundle: { quantity: 4, price: 650, label: "Caja x 4 viales" },
+    hasDetailPage: false,
+  },
 ];
 
 export function findProduct(slug: string): Product | undefined {
@@ -260,6 +301,8 @@ export function isOffer(product: Product): boolean {
 /** Etiqueta corta de promoción por paquete, por ejemplo "Lleva 11 por S/ 605". */
 export function bundleLabel(product: Product): string | null {
   if (!product.bundle) return null;
+  if (product.bundle.label)
+    return `${product.bundle.label} por ${formatPrice(product.bundle.price)}`;
   const price = Number.isInteger(product.bundle.price)
     ? `S/ ${product.bundle.price}`
     : formatPrice(product.bundle.price);
