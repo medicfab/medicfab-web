@@ -311,6 +311,36 @@ export const PRODUCTS: Product[] = [
     price: 60,
     hasDetailPage: false,
   },
+  {
+    slug: "off-extra-duracion-repelente-liquido",
+    brand: "OFF!",
+    name: "OFF! Extra Duración Repelente",
+    presentation: "Líquido con atomizador 164 g (177 mL)",
+    categories: ["insumos-medicos"],
+    summary:
+      "Repelente líquido de insectos con atomizador de SC Johnson. Protección de larga duración contra mosquitos, de hasta 8 horas.",
+    description: [
+      "OFF! Extra Duración es un repelente líquido de insectos con atomizador de SC Johnson que brinda protección de larga duración contra mosquitos, de hasta 8 horas.",
+      "Su tecnología Sheermist ofrece mayor cobertura en cada aplicación. Ideal para actividades al aire libre.",
+    ],
+    features: [
+      "Protección contra mosquitos de hasta 8 horas",
+      "Repelente líquido con atomizador",
+      "Tecnología Sheermist de mayor cobertura",
+      "Contenido neto: 164 g (177 mL)",
+    ],
+    seoDescription:
+      "OFF! Extra Duración repelente líquido de insectos con atomizador 164 g (177 mL), de SC Johnson: protección contra mosquitos de hasta 8 horas. S/ 70.00 con envíos a todo el Perú.",
+    image: {
+      src: "/off-extra-duracion-liquido.jpg",
+      alt: "Repelente OFF! Extra Duración líquido con atomizador de 177 mL",
+      width: 1199,
+      height: 1312,
+      fit: "contain",
+    },
+    price: 70,
+    hasDetailPage: false,
+  },
 ];
 
 export function findProduct(slug: string): Product | undefined {

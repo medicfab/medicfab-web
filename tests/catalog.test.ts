@@ -38,6 +38,7 @@ test("filtra por categoría", () => {
     "tone-girl",
   ]);
   assert.deepEqual(slugs(filterProducts({ category: "insumos-medicos" })), [
+    "off-extra-duracion-repelente-liquido",
     "off-family-repelente-aerosol",
   ]);
 });
