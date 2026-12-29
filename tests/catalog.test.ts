@@ -37,7 +37,9 @@ test("filtra por categoría", () => {
   assert.deepEqual(slugs(filterProducts({ category: "estetica" })), [
     "tone-girl",
   ]);
-  assert.equal(filterProducts({ category: "insumos-medicos" }).length, 0);
+  assert.deepEqual(slugs(filterProducts({ category: "insumos-medicos" })), [
+    "off-family-repelente-aerosol",
+  ]);
 });
 
 test("ofertas = productos con precio anterior o promoción por paquete", () => {

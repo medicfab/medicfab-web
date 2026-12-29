@@ -280,6 +280,37 @@ export const PRODUCTS: Product[] = [
     bundle: { quantity: 4, price: 650, label: "Caja x 4 viales" },
     hasDetailPage: false,
   },
+  {
+    slug: "off-family-repelente-aerosol",
+    brand: "OFF!",
+    name: "OFF! Family Repelente",
+    presentation: "Aerosol 179 g (237 mL)",
+    categories: ["insumos-medicos"],
+    summary:
+      "Repelente de insectos en aerosol de SC Johnson. Protección contra mosquitos de hasta 6 horas, para uso diario de toda la familia.",
+    description: [
+      "OFF! Family es un repelente de insectos en aerosol de SC Johnson que ofrece protección efectiva contra mosquitos de hasta 6 horas.",
+      "Ideal para el uso diario de toda la familia: su fórmula deja una sensación no grasa en la piel y es resistente al sudor.",
+    ],
+    features: [
+      "Protección contra mosquitos de hasta 6 horas",
+      "Ideal para toda la familia y uso diario",
+      "Sensación no grasa",
+      "Resistente al sudor",
+      "Contenido neto: 179 g (237 mL)",
+    ],
+    seoDescription:
+      "OFF! Family repelente de insectos en aerosol 179 g (237 mL), de SC Johnson: protección contra mosquitos de hasta 6 horas. S/ 60.00 con envíos a todo el Perú.",
+    image: {
+      src: "/off-family-aerosol.jpg",
+      alt: "Repelente OFF! Family en aerosol de 179 g",
+      width: 1199,
+      height: 1312,
+      fit: "contain",
+    },
+    price: 60,
+    hasDetailPage: false,
+  },
 ];
 
 export function findProduct(slug: string): Product | undefined {
