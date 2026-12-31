@@ -96,3 +96,15 @@ test("caja x 4 viales: precio de caja y mensaje", () => {
     msg,
   );
 });
+
+test("los productos agotados no entran al pedido", () => {
+  const summary = summarize([
+    { slug: "off-extra-duracion-repelente-liquido", quantity: 2 },
+    { slug: "off-family-repelente-aerosol", quantity: 1 },
+  ]);
+  assert.deepEqual(
+    summary.lines.map((l) => l.product.slug),
+    ["off-family-repelente-aerosol"],
+  );
+  assert.equal(summary.total, 60);
+});

@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export function GET() {
   const products = PRODUCTS.map(
     (p) =>
-      `- [${p.name}](${abs(productUrl(p))}): ${p.presentation}${p.brand ? `, marca ${p.brand}` : ""}. ${priceText(p)}. Categoría: ${p.categories.map(categoryName).join(", ")}. ${p.summary}`,
+      `- [${p.name}](${abs(productUrl(p))}): ${p.presentation}${p.brand ? `, marca ${p.brand}` : ""}. ${priceText(p)}${p.soldOut ? " (agotado)" : ""}. Categoría: ${p.categories.map(categoryName).join(", ")}. ${p.summary}`,
   ).join("\n");
 
   const text = `# ${SITE.name}

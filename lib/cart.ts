@@ -72,7 +72,9 @@ export function summarize(items: CartItem[]): CartSummary {
   const lines: CartLine[] = [];
   for (const item of items) {
     const product = findProduct(item.slug);
-    if (product) lines.push(lineFor(product, clampQuantity(item.quantity)));
+    // Los productos agotados no se pueden pedir.
+    if (product && !product.soldOut)
+      lines.push(lineFor(product, clampQuantity(item.quantity)));
   }
 
   return {

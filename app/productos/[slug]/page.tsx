@@ -145,12 +145,18 @@ export default async function ProductPage({ params }: Props) {
             )}
 
             <div className="mt-8 space-y-1">
-              {!hasOptions && (
-                <AddToCartButton
-                  slug={product.slug}
-                  productName={product.name}
-                  size="large"
-                />
+              {product.soldOut ? (
+                <p className="rounded-2xl bg-gray-100 border-2 border-gray-300 py-5 text-center text-xl font-bold text-gray-600">
+                  Agotado · sin stock por ahora
+                </p>
+              ) : (
+                !hasOptions && (
+                  <AddToCartButton
+                    slug={product.slug}
+                    productName={product.name}
+                    size="large"
+                  />
+                )
               )}
               <WhatsAppLink
                 message={productMessage(product.name)}

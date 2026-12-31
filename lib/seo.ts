@@ -142,7 +142,9 @@ export function productLd(p: Product): Json {
       url,
       price: p.price.toFixed(2),
       priceCurrency: "PEN",
-      availability: "https://schema.org/InStock",
+      availability: p.soldOut
+        ? "https://schema.org/OutOfStock"
+        : "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": ORG_ID },
       areaServed: "PE",
