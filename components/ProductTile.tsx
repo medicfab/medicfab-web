@@ -35,7 +35,10 @@ export default function ProductTile({
   const promo = bundleLabel(product);
   const { oldPrice } = product;
 
+  const soldOut = product.soldOut === true;
+
   function add() {
+    if (soldOut) return;
     cart.add(product.slug);
     setAdded(true);
     if (timer.current) clearTimeout(timer.current);
@@ -44,10 +47,16 @@ export default function ProductTile({
 
   return (
     <article className="relative bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition flex flex-col overflow-hidden">
-      {(oldPrice !== undefined || promo) && (
-        <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-green-600 px-2.5 py-0.5 text-xs font-bold text-white">
-          Oferta
+      {soldOut ? (
+        <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-gray-700 px-2.5 py-0.5 text-xs font-bold text-white">
+          Agotado
         </span>
+      ) : (
+        (oldPrice !== undefined || promo) && (
+          <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-green-600 px-2.5 py-0.5 text-xs font-bold text-white">
+            Oferta
+          </span>
+        )
       )}
       <button
         type="button"
@@ -73,7 +82,7 @@ export default function ProductTile({
             fill
             preload={priority}
             sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-            className="object-contain p-3 pt-9"
+            className={`object-contain p-3 pt-9 ${soldOut ? "opacity-50 grayscale" : ""}`}
           />
         </div>
       </Link>
@@ -115,24 +124,30 @@ export default function ProductTile({
         )}
 
         <div className="mt-auto pt-3">
-          <button
-            type="button"
-            onClick={add}
-            aria-label={`Agregar ${product.name} al carrito`}
-            className={`w-full rounded-xl border-2 py-2 font-bold flex items-center justify-center gap-1.5 transition ${
-              added
-                ? "border-green-600 bg-green-600 text-white"
-                : "border-green-600 text-green-700 hover:bg-green-50 active:bg-green-100"
-            }`}
-          >
-            {added ? (
-              "✓ Agregado"
-            ) : (
-              <>
-                <CartPlusIcon size={20} /> Agregar
-              </>
-            )}
-          </button>
+          {soldOut ? (
+            <p className="w-full rounded-xl border-2 border-gray-300 bg-gray-100 py-2 text-center font-bold text-gray-500">
+              Agotado
+            </p>
+          ) : (
+            <button
+              type="button"
+              onClick={add}
+              aria-label={`Agregar ${product.name} al carrito`}
+              className={`w-full rounded-xl border-2 py-2 font-bold flex items-center justify-center gap-1.5 transition ${
+                added
+                  ? "border-green-600 bg-green-600 text-white"
+                  : "border-green-600 text-green-700 hover:bg-green-50 active:bg-green-100"
+              }`}
+            >
+              {added ? (
+                "✓ Agregado"
+              ) : (
+                <>
+                  <CartPlusIcon size={20} /> Agregar
+                </>
+              )}
+            </button>
+          )}
         </div>
         <span aria-live="polite" className="sr-only">
           {added ? `${product.name} agregado al carrito` : ""}

@@ -71,6 +71,8 @@ export type Product = {
   };
   /** `true` si tiene una página de detalle propia en app/productos/<slug>. */
   hasDetailPage: boolean;
+  /** `true` si está agotado: se muestra pero no se puede agregar al carrito. */
+  soldOut?: boolean;
 };
 
 export const PRODUCTS: Product[] = [
@@ -340,6 +342,7 @@ export const PRODUCTS: Product[] = [
     },
     price: 70,
     hasDetailPage: false,
+    soldOut: true,
   },
 ];
 
